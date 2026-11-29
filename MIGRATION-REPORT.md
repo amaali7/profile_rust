@@ -204,3 +204,9 @@ One document, appended per phase. Weights: P0 10 · P1 15 · P2 10 · P3 40 · P
 **Verified (Playwright):** dark bg `rgb(30,31,49)` → click → light bg `lab(100 0 0)` + `localStorage.theme=light` → reload keeps light → click → back to navy. 0 page errors. `cargo check` clean.
 
 **Total progress: 100%** (post-migration features)
+
+## Addendum 4 — Deploy output rebuilt (commit `0936b04`)
+
+`docs/` was one palette behind (built at Phase 5). Rebuilt with `dx build --release` → copied `target/dx/profile/release/web/public` → `docs/`. GitHub Pages now ships the copper-on-navy theme, foreground swap, and the light/dark toggle. Re-verified toggle + persistence in browser after a chromium store-path re-resolution (post-GC): dark navy → light white → persists across reload, 0 page errors.
+
+**Total progress: 100%**
