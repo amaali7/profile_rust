@@ -13,12 +13,12 @@ use crate::pages::skills::Skills;
 
 #[component]
 pub fn App() -> Element {
-    let botton_h = use_signal(|| false);
+    let menu_open = use_signal(|| false);
 
     rsx! {
         // Document head metadata
         head {
-            title { "Abdallah Ali Profile" }
+            title { "Abdallah Ali | Geospatial Software Engineer" }
             meta { charset: "UTF-8" }
             meta { name: "viewport", content: "width=device-width, initial-scale=1.0" }
             link { rel: "stylesheet", href: asset!("/style/main.scss") }
@@ -28,41 +28,39 @@ pub fn App() -> Element {
         main {
             nav { class: "navbar",
                 NavBar {
-                    check: botton_h,
+                    check: menu_open,
                     NavBarItem {
                         text: "p.home()".to_owned(),
                         link: "#Home".to_owned(),
-                        check: botton_h
-                    }
-                    NavBarItem {
-                        text: "p.skills()".to_owned(),
-                        link: "#Skills".to_owned(),
-                        check: botton_h
+                        check: menu_open
                     }
                     NavBarItem {
                         text: "p.experience()".to_owned(),
                         link: "#Experience".to_owned(),
-                        check: botton_h
+                        check: menu_open
                     }
-
+                    NavBarItem {
+                        text: "p.skills()".to_owned(),
+                        link: "#Skills".to_owned(),
+                        check: menu_open
+                    }
                     NavBarItem {
                         text: "p.education()".to_owned(),
                         link: "#Education".to_owned(),
-                        check: botton_h
+                        check: menu_open
                     }
-
                     NavBarItem {
                         text: "p.info()".to_owned(),
                         link: "#Info".to_owned(),
-                        check: botton_h
+                        check: menu_open
                     }
                 }
             }
 
-            // Route components
+            // Page order: Home → Experience → Skills → Education → Contact
             Home {}
-            Skills {}
             Experience {}
+            Skills {}
             Education {}
             Info {}
         }

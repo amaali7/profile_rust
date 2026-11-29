@@ -4,15 +4,15 @@ use dioxus::prelude::*;
 #[component]
 pub fn NavBar(children: Element, check: Signal<bool>) -> Element {
     rsx! {
-        NavBarLogo {  }
-        NavBarBotton { check }
+        NavBarLogo {}
+        NavBarButton { check }
         div { class: "nav-link", {children} }
     }
 }
 
-/// A parameterized navbar button
+/// Mobile hamburger toggle for the navbar
 #[component]
-pub fn NavBarBotton(check: Signal<bool>) -> Element {
+pub fn NavBarButton(check: Signal<bool>) -> Element {
     let checked = check();
 
     rsx! {
@@ -46,7 +46,7 @@ pub fn NavBarItem(text: String, link: String, check: Signal<bool>) -> Element {
     }
 }
 
-/// A parameterized navbar logo
+/// Navbar logo linking to the profile repository
 #[component]
 pub fn NavBarLogo() -> Element {
     rsx! {

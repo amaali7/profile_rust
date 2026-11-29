@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-/// Default Home Page
+/// Home page with profile summary and tech ferris wheel.
 #[component]
 pub fn Home() -> Element {
     rsx! {
@@ -11,55 +11,55 @@ pub fn Home() -> Element {
                         img {
                             class: "personal-image",
                             src: asset!("/images/pi.jpg"),
-                            alt: ""
+                            alt: "Abdallah Mohamed Adam Ali"
                         }
                         div { class: "wheel",
                             div { class: "cabin cabin-1",
                                 img {
                                     src: asset!("/images/Bash.png"),
-                                    alt: "Cabin 1"
+                                    alt: "Bash"
                                 }
                             }
                             div { class: "cabin cabin-2",
                                 img {
                                     src: asset!("/images/tokio.png"),
-                                    alt: "Cabin 2"
+                                    alt: "Tokio"
                                 }
                             }
                             div { class: "cabin cabin-3",
                                 img {
                                     src: asset!("/images/nix.png"),
-                                    alt: "Cabin 3"
+                                    alt: "Nix"
                                 }
                             }
                             div { class: "cabin cabin-4",
                                 img {
                                     src: asset!("/images/dioxus.png"),
-                                    alt: "Cabin 4"
+                                    alt: "Dioxus"
                                 }
                             }
                             div { class: "cabin cabin-5",
                                 img {
                                     src: asset!("/images/aya.svg"),
-                                    alt: "Cabin 5"
+                                    alt: "Aya"
                                 }
                             }
                             div { class: "cabin cabin-6",
                                 img {
                                     src: asset!("/images/C.png"),
-                                    alt: "Cabin 6"
+                                    alt: "C"
                                 }
                             }
                             div { class: "cabin cabin-7",
                                 img {
                                     src: asset!("/images/rust.png"),
-                                    alt: "Cabin 7"
+                                    alt: "Rust"
                                 }
                             }
                             div { class: "cabin cabin-8",
                                 img {
                                     src: asset!("/images/Python.png"),
-                                    alt: "Cabin 8"
+                                    alt: "Python"
                                 }
                             }
                         }
@@ -69,9 +69,10 @@ pub fn Home() -> Element {
             div { class: "text",
                 div { class: "text-area",
                     div {
-                        "Backend and embedded systems engineer with strong expertise in Rust (Tokio, Axum, Dioxus), C/C++, Python, database building, and system infrastructure design and integration. Experienced in developing end-to-end IoT and backend architectures, including real-time data ingestion, analytics, and visualization. Skilled in API interfacing, Nix/NixOS, eBPF (Aya), SurrealDB, and embedded firmware development. Capable of designing reliable, high-performance systems that bridge hardware and software."                    }
+                        "Geospatial Software Engineer and Rust Backend Developer with experience building GIS applications, geospatial SaaS platforms, and enterprise backend systems. Contributed to the migration of a production geospatial platform from JavaScript/Express to a Rust-first architecture using Axum, PostgreSQL, SQLx, Clean Architecture, and Nix/NixOS deployment workflows. Skilled in Rust (Tokio, Axum, Dioxus), Python automation, ArcGIS API for JavaScript, React, SQL Server, REST API development, raster data processing, image services, and AI-assisted imagery analysis. Experienced in multi-tenant platforms, geospatial data workflows, RBAC/ABAC authorization, and reproducible infrastructure, with additional background in embedded systems and IoT."
+                    }
                     a {
-                        href: "https://raw.githubusercontent.com/amaali7/profile_rust/refs/heads/main/Resume.pdf",
+                        href: asset!("/GIS_Resume_2026.pdf"),
                         target: "_blank",
                         "Download Resume"
                     }

@@ -1,13 +1,13 @@
 .link {
-  color: $white;
+  color: $color-text-body;
   @include ScaledHover;
   padding: 0 16px;
 }
 .nav-logo {
   display: inline-block;
-  font-size: 1.2rem;
-  color: $orang;
-  font-weight: bolder;
+  font-size: $fs-lg;
+  color: $color-accent;
+  font-weight: $fw-bold;
   padding: 16px 32px;
   transition: all ease 1s;
 
@@ -18,7 +18,7 @@
 }
 @include CodeSchema;
 [aria-current="page"] {
-  color: $light-orang;
+  color: $color-accent-soft;
 }
 $nav-height: 54px;
 $nav-element-pading: 16px 6px;
@@ -29,7 +29,7 @@ $nav-element-pading: 16px 6px;
   justify-content: space-between;
 
   width: 100%;
-  background-color: $deep-blue;
+  background-color: $color-bg;
   position: sticky;
   top: 0;
   z-index: 90;
@@ -49,7 +49,7 @@ $nav-element-pading: 16px 6px;
   .nav-link {
     display: inline;
     float: right;
-    font-size: 1.1rem;
+    font-size: $fs-md;
     @include ClearFix;
     width: auto;
     cursor: pointer;
@@ -61,9 +61,9 @@ $nav-element-pading: 16px 6px;
       letter-spacing: 1px;
       transition: all ease 0.5s;
       padding: $nav-element-pading;
-      color: $orang;
+      color: $color-accent;
       &:hover {
-        color: $light-orang;
+        color: $color-accent-soft;
       }
     }
   }
@@ -85,14 +85,14 @@ $nav-element-pading: 16px 6px;
         margin: 4px;
         &:hover {
           span {
-            border-top: 2px solid $orang;
+            border-top: 2px solid $color-border;
           }
         }
         span {
           display: block;
           width: 25px;
           height: 10px;
-          border-top: 0.125rem solid $light-gray;
+          border-top: 2px solid $color-text-muted;
         }
       }
     }
@@ -100,14 +100,14 @@ $nav-element-pading: 16px 6px;
       position: absolute;
       display: block;
       width: 100%;
-      background-color: $deep-blue;
+      background-color: $color-bg;
       height: 0px;
       transition: all 0.3s ease-in;
       overflow-y: hidden;
       top: 54px;
       left: 0;
-      font-size: 1.5rem;
-      font-weight: bolder;
+      font-size: $fs-xl;
+      font-weight: $fw-bold;
       a {
         // padding:24px;
         padding: 16px 24px;
@@ -115,7 +115,7 @@ $nav-element-pading: 16px 6px;
         width: 100%;
         // height: 30px;
         &:hover {
-          color: $orang;
+          color: $color-accent;
           background-color: $trans-black;
         }
       }
@@ -124,23 +124,23 @@ $nav-element-pading: 16px 6px;
       label {
         background-color: $trans-black;
         span {
-          border-top: 2px solid $orang;
+          border-top: 2px solid $color-border;
         }
       }
     }
     .mobo-header {
-      color: $light-gray;
+      color: $color-text-muted;
       display: block;
       width: 100%;
       height: auto;
       letter-spacing: 1px;
       transition: all ease 1s;
       padding: 16px 24px;
-      font-size: medium;
+      font-size: $fs-sm;
       background-color: $trans-black;
       height: 100%;
       &:hover {
-        color: $orang;
+        color: $color-accent;
       }
     }
   }
@@ -149,7 +149,7 @@ $nav-element-pading: 16px 6px;
       height: calc(100vh - 50px);
       overflow-y: auto;
     }
-    #nav-check:not(checked) ~ .nav-link {
+    #nav-check:not(:checked) ~ .nav-link {
       height: 0px;
     }
   }
@@ -172,14 +172,14 @@ $nav-element-pading: 16px 6px;
         margin: 4px;
         &:hover {
           span {
-            border-top: 2px solid $orang;
+            border-top: 2px solid $color-border;
           }
         }
         span {
           display: block;
           width: 25px;
           height: 10px;
-          border-top: 2px solid $light-gray;
+          border-top: 2px solid $color-text-muted;
         }
       }
     }
@@ -187,12 +187,12 @@ $nav-element-pading: 16px 6px;
       position: absolute;
       display: block;
       width: 100%;
-      background-color: $deep-blue;
+      background-color: $color-bg;
       height: 0px;
       transition: all 0.3s ease-in;
       overflow-y: hidden;
-      font-size: 1.5rem;
-      font-weight: bolder;
+      font-size: $fs-xl;
+      font-weight: $fw-bold;
       top: 54px;
       left: 0;
       a {
@@ -200,7 +200,7 @@ $nav-element-pading: 16px 6px;
         display: block;
         width: 100%;
         &:hover {
-          color: $orang;
+          color: $color-accent;
           background-color: $trans-black;
         }
       }
@@ -209,25 +209,25 @@ $nav-element-pading: 16px 6px;
       label {
         background-color: $trans-black;
         span {
-          border-top: 2px solid $orang;
+          border-top: 2px solid $color-border;
         }
       }
     }
     .mobo-header {
-      color: $light-gray;
+      color: $color-text-muted;
       display: block;
       width: 100%;
       height: auto;
       letter-spacing: 1px;
       transition: all ease 1s;
       padding: 16px 24px;
-      font-size: medium;
-      border-left: 4px solid $orang;
+      font-size: $fs-sm;
+      border-left: 4px solid $color-border;
 
       background-color: $trans-black;
       height: 100%;
       &:hover {
-        color: $orang;
+        color: $color-accent;
       }
     }
   }
@@ -236,7 +236,7 @@ $nav-element-pading: 16px 6px;
       height: calc(100vh - 50px);
       overflow-y: auto;
     }
-    #nav-check:not(checked) ~ .nav-link {
+    #nav-check:not(:checked) ~ .nav-link {
       height: 0px;
     }
   }
@@ -259,14 +259,14 @@ $nav-element-pading: 16px 6px;
         margin: 4px;
         &:hover {
           span {
-            border-top: 2px solid $orang;
+            border-top: 2px solid $color-border;
           }
         }
         span {
           display: block;
           width: 25px;
           height: 10px;
-          border-top: 2px solid $light-gray;
+          border-top: 2px solid $color-text-muted;
         }
       }
     }
@@ -274,12 +274,12 @@ $nav-element-pading: 16px 6px;
       position: absolute;
       display: block;
       width: 100%;
-      background-color: $deep-blue;
+      background-color: $color-bg;
       height: 0px;
       transition: all 0.3s ease-in;
       overflow-y: hidden;
-      font-size: 1.5rem;
-      font-weight: bolder;
+      font-size: $fs-xl;
+      font-weight: $fw-bold;
       top: 54px;
       left: 0;
       a {
@@ -287,7 +287,7 @@ $nav-element-pading: 16px 6px;
         display: block;
         width: 100%;
         &:hover {
-          color: $orang;
+          color: $color-accent;
           background-color: $trans-black;
         }
       }
@@ -296,25 +296,25 @@ $nav-element-pading: 16px 6px;
       label {
         background-color: $trans-black;
         span {
-          border-top: 2px solid $orang;
+          border-top: 2px solid $color-border;
         }
       }
     }
     .mobo-header {
-      color: $light-gray;
+      color: $color-text-muted;
       display: block;
       width: 100%;
       height: auto;
       letter-spacing: 1px;
       transition: all ease 1s;
       padding: 16px 24px;
-      font-size: medium;
-      border-left: 4px solid $orang;
+      font-size: $fs-sm;
+      border-left: 4px solid $color-border;
 
       background-color: $trans-black;
       height: 100%;
       &:hover {
-        color: $orang;
+        color: $color-accent;
       }
     }
   }
@@ -323,7 +323,7 @@ $nav-element-pading: 16px 6px;
       height: calc(100vh - 50px);
       overflow-y: auto;
     }
-    #nav-check:not(checked) ~ .nav-link {
+    #nav-check:not(:checked) ~ .nav-link {
       height: 0px;
     }
   }
@@ -332,11 +332,11 @@ $nav-element-pading: 16px 6px;
   .nav-link {
     .navbar {
       .a {
-        font-size: 1.3rem;
+        font-size: $fs-lg;
       }
     }
     .nav-logo {
-      font-size: 1.5rem;
+      font-size: $fs-xl;
     }
   }
 }
@@ -344,11 +344,11 @@ $nav-element-pading: 16px 6px;
   .nav-link {
     .navbar {
       .a {
-        font-size: 1.5rem;
+        font-size: $fs-xl;
       }
     }
     .nav-logo {
-      font-size: 1.7rem;
+      font-size: $fs-2xl;
     }
   }
 }

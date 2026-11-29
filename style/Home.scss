@@ -20,7 +20,7 @@
   .cabin-2 {
     transform: translate(-50%, -50%) rotate(45deg) translateY($radius);
     img {
-      background-color: white;
+      background-color: $color-on-accent;
       rotate: -45deg;
     }
   }
@@ -83,49 +83,49 @@
     transition: all ease 1s;
 
     .text-area {
-      width: 100%justify-self;
+      width: 100%;
       margin: auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      border: 0.5px solid $orang;
+      border: 1px solid $color-border;
       // border-radius: 16px;
       h1 {
-        color: $orang;
+        color: $color-accent;
         text-align: center;
-        border-bottom: 0.5px solid $orang;
+        border-bottom: 1px solid $color-border;
         width: 100%;
         padding: 16px 0;
         margin-bottom: 16px;
-        font-size: 1.2rem;
+        font-size: $fs-lg;
       }
       div {
-        font-size: 0.5rem;
-        color: $orang;
-        padding:  40px;
+        font-size: $fs-sm;
+        color: $color-accent;
+        padding: 2.5rem;
         // tab-size: 4;
       }
       @include CodeSchema;
       a {
         position: relative;
         display: inline-block;
-        font-size: 1rem;
-        color: $orang;
+        font-size: $fs-md;
+        color: $color-accent;
         text-decoration: none;
         padding: 0.8rem 0px;
-        font-weight: bolder;
+        font-weight: $fw-bold;
         margin-top: 20px;
         width: 100%;
         height: 3rem;
         text-align: center;
         cursor: pointer;
         transition: all ease 0.5s;
-        border-top: 0.5px solid $orang;
+        border-top: 1px solid $color-border;
 
         &:hover {
           width: 75%;
-          color: $white;
+          color: $color-on-accent;
         }
       }
     }
@@ -143,7 +143,7 @@
     .images {
       position: relative;
       height: 100%;
-      widows: 100%;
+      width: 100%;
       margin-top: 60px;
       align-content: center;
       justify-content: center;
@@ -156,7 +156,7 @@
         width: 20vw;
         border-radius: 50%;
         padding: 5px;
-        // border: 0.5px solid $orang;
+        // border: 1px solid $color-border;
         transition: all ease 1s;
       }
       // ---------------------------------------------------------------
@@ -165,7 +165,7 @@
         width: 40vw;
         height: 40vw;
         border-radius: 50%;
-        border: 1px solid $orang;
+        border: 1px solid $color-border;
         margin: auto;
       }
 
@@ -236,11 +236,11 @@
       .text-area {
         width: 95%;
         div {
-          font-size: 0.8rem;
+          font-size: $fs-sm;
           padding: 20px;
         }
         a {
-          font-size: 0.7rem;
+          font-size: $fs-xs;
         }
       }
       &:hover {
@@ -284,10 +284,10 @@
       .text-area {
         width: 100%;
         div {
-          font-size: 1.4rem;
+          font-size: $fs-md;
         }
         a {
-          font-size: 1.5rem;
+          font-size: $fs-lg;
           padding: 0.4rem 0;
         }
       }
@@ -327,10 +327,10 @@
       .text-area {
         width: 100%;
         div {
-          font-size: 1.4rem;
+          font-size: $fs-md;
         }
         a {
-          font-size: 1.4rem;
+          font-size: $fs-md;
           padding: 0.4rem 0;
         }
       }
@@ -371,10 +371,10 @@
       .text-area {
         width: 45vw;
         div {
-          font-size: 1.8rem;
+          font-size: $fs-lg;
         }
         a {
-          font-size: 1.8rem;
+          font-size: $fs-lg;
           padding: 0.4rem 0;
         }
       }
@@ -397,10 +397,10 @@
 
       .text-area {
         div {
-          font-size: 1.8rem;
+          font-size: $fs-lg;
         }
         a {
-          font-size: 1.8rem;
+          font-size: $fs-lg;
           padding: 0.4rem 0;
         }
       }

@@ -27,15 +27,15 @@
     width: 40%;
 
     transition: all ease 1s;
-    border: 0.5px solid $orang;
+    border: 1px solid $color-border;
     /* border-radius: 16px; */
     h1 {
-      color: $orang;
+      color: $color-accent;
       text-align: center;
-      border-bottom: 0.5px solid $orang;
+      border-bottom: 1px solid $color-border;
       width: 100%;
-      font-size: 1.2rem;
-      font-weight: bold;
+      font-size: $fs-lg;
+      font-weight: $fw-bold;
       padding: 16px 0;
       margin-bottom: 16px;
     }
@@ -45,8 +45,8 @@
       height: auto;
       display: block;
       justify-self: center;
-      color: $white;
-      font-size: 1.4rem;
+      color: $color-text-body;
+      font-size: $fs-md;
 
       padding: 32px;
     }
@@ -70,7 +70,7 @@
       width: 85vw;
       justify-content: center;
       .text {
-        font-size: 3vw;
+        font-size: $fs-sm;
       }
     }
   }
@@ -92,7 +92,7 @@
       width: 80%;
       justify-content: center;
       .text {
-        font-size: 3vw;
+        font-size: $fs-sm;
       }
     }
   }
@@ -114,18 +114,18 @@
       width: 80%;
       justify-content: center;
       .text {
-        font-size: 3vw;
+        font-size: $fs-sm;
       }
     }
   }
 }
 @include Query(largScreen) {
   .education-page {
-    font-size: 1.5rem;
+    font-size: $fs-xl;
   }
 }
 @include Query(extraLarg) {
   .education-page {
-    font-size: 2rem;
+    font-size: $fs-2xl;
   }
 }

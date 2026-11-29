@@ -1,11 +1,11 @@
 use dioxus::prelude::*;
 
-/// Default Home Page
+/// References and contact information page.
 #[component]
 pub fn Info() -> Element {
     rsx! {
         section { id: "Info", class: "page-section info-page",
-            h1 { class: "rounded-header", style: "width: 300px", "Refrences" }
+            h1 { class: "rounded-header", "References" }
             div { class: "info",
                 div { class: "card",
                     div { class: "top-box",
@@ -14,24 +14,24 @@ pub fn Info() -> Element {
                     div { class: "main-box",
                         div { class: "element",
                             span { class: "header el",
-                                "Position : "
+                                "Position: "
                                 span { "Assistant Professor" }
                             }
                         }
                         div { class: "element",
                             span { class: "header el",
-                                "At : "
+                                "At: "
                                 span { "University of Khartoum" }
                             }
                         }
                         div { class: "element",
                             span { class: "header el",
-                                "Phone : "
-                                a { href: "tel:+96-65-5961-9769",
+                                "Phone: "
+                                a { href: "tel:+966559619769",
                                     span { "+96-65-5961-9769" }
                                 }
-                                   " "
-                                a { href: "tel:+249-124-662-377",
+                                " "
+                                a { href: "tel:+249124662377",
                                     span { "+249-124-662-377" }
                                 }
                                 " "
@@ -42,7 +42,7 @@ pub fn Info() -> Element {
                         }
                         div { class: "element",
                             span { class: "header el",
-                                "E-Mail : "
+                                "Email: "
                                 span { "alfaln001@uofk.edu, anadief@gmail.com" }
                             }
                         }
@@ -55,19 +55,19 @@ pub fn Info() -> Element {
                     div { class: "main-box",
                         div { class: "element",
                             span { class: "header el",
-                                "Position : "
+                                "Position: "
                                 span { "Assistant Professor" }
                             }
                         }
                         div { class: "element",
                             span { class: "header el",
-                                "At : "
+                                "At: "
                                 span { "University of Khartoum" }
                             }
                         }
                         div { class: "element",
                             span { class: "header el",
-                                "Phone : "
+                                "Phone: "
                                 a { href: "tel:+249912253710",
                                     span { "+249-912-253-710" }
                                 }
@@ -75,7 +75,7 @@ pub fn Info() -> Element {
                         }
                         div { class: "element",
                             span { class: "header el",
-                                "E-Mail : "
+                                "Email: "
                                 span { "aymanimh@gmail.com, aihamid@uok.edu" }
                             }
                         }
@@ -83,46 +83,47 @@ pub fn Info() -> Element {
                 }
             }
             div { class: "contact",
-                h1 { class: "rounded-header", style: "width: 300px", "Contact" }
+                h1 { class: "rounded-header", "Contact" }
                 div { class: "contact-element",
                     div { class: "element",
                         span { class: "header el",
-                            "Phone : "
-                            a { href: "tel:+249994747217",
-                                span { "+249-994-747-217" }
-                            }
-                            br {}
-                            "      : "
-                            a { href: "tel:+249121452356",
-                                span { "+249-121-452-356" }
-                            }
-                        }
-                    }
-                    " "
-                    div { class: "element",
-                        span { class: "header el",
-                            "Address : "
-                            span { "Sudan, Khartoum," }
-                            br {}
-                            "      "
-                            span { "Ed-Babiker north" }
+                            "Name: "
+                            span { "Abdallah Mohamed Adam Ali" }
                         }
                     }
                 }
                 div { class: "contact-element",
                     div { class: "element",
                         span { class: "header el",
-                            "Phone : "
+                            "Title: "
+                            span { "Geospatial Software Engineer | Rust Backend Engineer" }
+                        }
+                    }
+                }
+                div { class: "contact-element",
+                    div { class: "element",
+                        span { class: "header el",
+                            "Phone: "
                             a { href: "tel:+201147617586",
-                                span { "+20-114-761-7586" }
+                                span { "+20 11 4761 7586" }
                             }
                         }
                     }
                     " "
                     div { class: "element",
                         span { class: "header el",
-                            "Address : "
-                            span { "Egypt, Cairo, Hadayeq El-Maadi" }
+                            "Email: "
+                            a { href: "mailto:amaali1991@gmail.com",
+                                span { "amaali1991@gmail.com" }
+                            }
+                        }
+                    }
+                }
+                div { class: "contact-element",
+                    div { class: "element",
+                        span { class: "header el",
+                            "Address: "
+                            span { "Cairo, Egypt" }
                         }
                     }
                 }
@@ -140,6 +141,13 @@ pub fn Info() -> Element {
                         rel: "noopener noreferrer",
                         class: "contact-link",
                         "LinkedIn"
+                    }
+                    a {
+                        href: "https://geosyntra.org",
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        class: "contact-link",
+                        "GeoSyntra"
                     }
                 }
             }

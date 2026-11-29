@@ -29,7 +29,7 @@ html {
 @import "./styles/Education.scss";
 @import "./Components/Model/Model.scss";
 @import "./styles/Experience.scss";
-@import "./styles/Skilles.scss";
+@import "./styles/Skills.scss";
 @import "./styles/Info.scss";
 
 a {
@@ -50,12 +50,12 @@ a {
     font-size: 18px;
   }
 }
-@include Query(largScreen) {
+@include Query(largeScreen) {
   html {
     font-size: 19px;
   }
 }
-@include Query(extraLarg) {
+@include Query(extraLarge) {
   html {
     font-size: 20px;
   }

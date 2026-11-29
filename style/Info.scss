@@ -25,10 +25,10 @@
       min-height: 250px;
       padding: 30px;
       padding-top: 60px;
-      border: 1px solid $orang;
+      border: 1px solid $color-border;
       /* border-radius: 16px; */
       transition: all ease 1s;
-      background-color: $deep-blue;
+      background-color: $color-bg;
       z-index: 5;
       .top-box {
         position: absolute;
@@ -37,17 +37,17 @@
         transform: translate(-50%, -50%);
         height: auto;
         width: 80%;
-        border: 1px solid $orang;
+        border: 1px solid $color-border;
         z-index: 6;
         background-color: inherit;
         /* border-radius: 16px; */
 
         h1 {
           padding: 8px 14px;
-          color: $orang;
+          color: $color-accent;
           float: left;
-          font-size: 1.5rem;
-          font-weight: 300;
+          font-size: $fs-xl;
+          font-weight: $fw-thin;
           letter-spacing: 1px;
           width: 100%;
           display: block;
@@ -58,14 +58,14 @@
     }
 
     .el {
-      font-size: 1rem;
+      font-size: $fs-sm;
       margin: 8px 0;
       text-decoration: none;
       a {
         text-decoration: none;
         span {
-          color: $white;
-          font-size: 1rem;
+          color: $color-text-body;
+          font-size: $fs-sm;
         }
       }
     }
@@ -80,16 +80,16 @@
       transition: all ease 1s;
       margin: 2rem auto;
       .contact-link {
-        border-bottom: 2px solid $orang;
+        border-bottom: 2px solid $color-border;
         padding: 0.875rem 0.45rem;
         text-decoration: wavy;
-        font-size: 1.25rem;
-        font-weight: 300;
-        color: $orang;
+        font-size: $fs-lg;
+        font-weight: $fw-thin;
+        color: $color-accent;
         transition: all ease 0.7s;
         &:hover {
-          background-color: $orang;
-          color: $white;
+          background-color: $color-accent;
+          color: $color-text-body;
         }
       }
       @include ScaledHover;
@@ -106,7 +106,7 @@
           margin: 8px 0;
           text-decoration: none;
           span {
-            color: $white;
+            color: $color-text-body;
           }
         }
       }

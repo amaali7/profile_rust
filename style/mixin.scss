@@ -1,3 +1,6 @@
+// ---------------------------------------------------------------------------
+// Breakpoints
+// ---------------------------------------------------------------------------
 $bp: (
   mobile: (
     min: 0px,
@@ -21,33 +24,74 @@ $bp: (
   ),
 );
 
+// ---------------------------------------------------------------------------
+// Color system (copper-on-navy)
+// Ratio: accent #f08f53 on bg #1e1f31 ≈ high contrast brand chrome
+// ---------------------------------------------------------------------------
 $orang: #f08f53;
 $deep-blue: #1e1f31;
-$white: #fff;
+$white: #ffffff;
 $light-gray: #aba9b4;
 $light-orang: #f8ccb1;
 $trans-black: #00000049;
 $trans-orang: #f08f53cb;
-// Color Co
+
+// Code accents (education + nav logo only)
 $gray-one: #968a83;
 $blue-one: #53d8f0;
 $purple-one: #7d53f0;
 $yellow-one: #f0ed53;
 
+// Semantic aliases — use these in components
+$color-bg: $deep-blue;
+$color-accent: $orang;
+$color-accent-soft: $light-orang;
+$color-text: $orang; // default UI / chrome text
+$color-text-body: $white; // card paragraphs, dense copy
+$color-text-muted: $light-gray;
+$color-border: $orang;
+$color-on-accent: $white; // text on accent fill
+
+// ---------------------------------------------------------------------------
+// Type scale — major-second (~1.125) from body = 1rem
+//   xs 0.875 | sm 1.000 | md 1.125 | lg 1.250 | xl 1.500 | 2xl 1.750
+// ---------------------------------------------------------------------------
+$fs-xs: 0.875rem; // meta, fine labels
+$fs-sm: 1rem; // body / skills / dates
+$fs-md: 1.125rem; // emphasized body
+$fs-lg: 1.25rem; // nav, subheads
+$fs-xl: 1.5rem; // section + card titles
+$fs-2xl: 1.75rem; // rare large display
+
+$fw-thin: 300;
+$fw-regular: 400;
+$fw-medium: 500;
+$fw-bold: 700;
+
+$lh-tight: 1.3;
+$lh-body: 1.55;
+
+$tracking-wide: 0.06em;
+
+// ---------------------------------------------------------------------------
+// Mixins
+// ---------------------------------------------------------------------------
 @mixin Query($screen) {
-  @each $key, $value in $bp {
-    @if ($screen == $key) {
-      @media (min-width: map-get($value, min)) and (max-width: map-get($value, max)) {
-        @content;
-      }
+  @if ($screen == "extraLarg") {
+    @media (min-width: 2441px) {
+      @content;
     }
-    @if ($screen == "extraLarg") {
-      @media (min-width: 2441px) {
-        @content;
+  } @else {
+    @each $key, $value in $bp {
+      @if ($screen == $key) {
+        @media (min-width: map-get($value, min)) and (max-width: map-get($value, max)) {
+          @content;
+        }
       }
     }
   }
 }
+
 @mixin ClearFix {
   &:after {
     content: "";
@@ -55,57 +99,66 @@ $yellow-one: #f0ed53;
     clear: both;
   }
 }
+
 @mixin RoundedHeader {
   .rounded-header {
     text-align: center;
-    padding: 8px 10px;
-    border: 2px solid $orang;
-    /* border-radius: 16px; */
-
+    padding: 0.5rem 0.65rem;
+    border: 2px solid $color-border;
     width: 60%;
-    margin: 40px auto;
-    color: $orang;
-    font-size: 1.5rem;
-    font-weight: 300;
-    letter-spacing: 1px;
-    transition: all ease 1s;
+    margin: 2.5rem auto;
+    color: $color-accent;
+    font-size: $fs-xl;
+    font-weight: $fw-thin;
+    letter-spacing: $tracking-wide;
+    line-height: $lh-tight;
+    transition: all ease 0.7s;
+
     &:hover {
-      background-color: $orang;
-      color: $white;
-      scale: 1.2;
+      background-color: $color-accent;
+      color: $color-on-accent;
+      scale: 1.12;
     }
   }
 }
+
 @mixin Typography {
   .header {
-    color: $orang;
-    font-size: 1.3rem;
-    font-weight: 300;
+    color: $color-accent;
+    font-size: $fs-lg;
+    font-weight: $fw-thin;
+    line-height: $lh-tight;
     display: block;
     width: auto;
   }
+
   .span {
     padding-top: 0.4rem;
-    color: $light-orang;
+    color: $color-accent-soft;
     float: left;
-    font-size: 1rem;
-    font-weight: 100;
+    font-size: $fs-xs;
+    font-weight: $fw-thin;
+    line-height: $lh-body;
+    letter-spacing: $tracking-wide;
     width: 100%;
     display: block;
   }
+
   .body {
     padding-top: 0.5rem;
-    color: $white;
+    color: $color-text-body;
     float: left;
-    font-size: 1.1rem;
-    font-weight: 300;
+    font-size: $fs-md;
+    font-weight: $fw-thin;
+    line-height: $lh-body;
     width: 100%;
     display: block;
   }
 }
+
 @mixin ScaledHover($scale: 1.05) {
   &:hover {
-    scale: 1.05;
+    scale: $scale;
   }
 }
 
@@ -114,22 +167,21 @@ $yellow-one: #f0ed53;
     position: relative;
     margin-top: 6vw;
     height: auto;
-    padding-bottom: 20px;
+    padding-bottom: 1.25rem;
     width: 45%;
-    border: 1px solid $orang;
-    /* border-radius: 16px; */
-    background-color: $deep-blue;
+    border: 1px solid $color-border;
+    background-color: $color-bg;
     z-index: 5;
-    transition: all ease 1s;
+    transition: all ease 0.7s;
 
     .main-box {
       margin: 2rem;
       padding-top: 3vw;
       height: auto;
-      border-radius: 16px;
 
       @include Typography;
     }
+
     .top-box {
       position: absolute;
       top: 0;
@@ -141,62 +193,59 @@ $yellow-one: #f0ed53;
       align-items: center;
       height: auto;
       width: 90%;
-      border: 1px solid $orang;
-      /* border-radius: 16px; */
+      border: 1px solid $color-border;
       z-index: 6;
       background-color: inherit;
+
       h1 {
-        padding: 8px auto;
-        color: $orang;
-        font-size: 1.5rem;
-        font-weight: 300;
+        padding: 0.5rem;
+        color: $color-accent;
+        font-size: $fs-xl;
+        font-weight: $fw-thin;
+        line-height: $lh-tight;
         width: 100%;
         display: block;
         text-align: center;
       }
+
       .logo {
         height: auto;
-        margin: 6px;
+        margin: 0.35rem;
         z-index: 6;
         background-color: inherit;
+        flex-shrink: 0;
+
         img {
           width: 3.3rem;
           height: auto;
-          margin: auto;
+          margin: 0.3rem;
           display: block;
-          margin: 5px;
         }
+
         .mada {
           border-radius: 0.5rem;
         }
       }
     }
+
     @include ScaledHover;
   }
 }
 
 @mixin CodeSchema {
   .span-1 {
-    color: $orang;
-    // font-weight: 300;
+    color: $color-accent;
   }
   .span-2 {
     color: $gray-one;
-    // font-weight: 300;
   }
   .span-3 {
     color: $blue-one;
-    // font-weight: 300;
   }
   .span-4 {
     color: $purple-one;
-    // font-weight: 300;
   }
   .span-5 {
     color: $yellow-one;
-    // font-weight: 300;
   }
 }
-
-
-

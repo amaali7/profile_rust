@@ -2,14 +2,14 @@ use dioxus::prelude::*;
 use dioxus_sdk::time::use_interval;
 use std::time::Duration;
 
-/// Default Home Page
+/// Education page with University of Khartoum slideshow and Rust-style summary.
 #[component]
 pub fn Education() -> Element {
     let mut image = use_signal(|| 0);
     let images = [
-        asset!("images/uofk-slide1.jpg"),
-        asset!("images/uofk-slide2.jpg"),
-        asset!("images/uofk-slide3.jpg"),
+        asset!("/images/uofk-slide1.jpg"),
+        asset!("/images/uofk-slide2.jpg"),
+        asset!("/images/uofk-slide3.jpg"),
     ];
 
     // This hook will run the closure every 1 second
@@ -88,7 +88,7 @@ pub fn Education() -> Element {
 
                     span { class: "tab-2", "institute" }
                     span { class: "span-4", " : " }
-                    span { class: "span-4", "\"UOfK\"" }
+                    span { class: "span-4", "\"UofK\"" }
                     span { class: "span-4", "." }
                     span { class: "span-3", "to_owned" }
                     span { class: "span-1", "()" }
@@ -106,7 +106,7 @@ pub fn Education() -> Element {
 
                     span { class: "tab-2", "degree" }
                     span { class: "span-4", " : " }
-                    span { class: "span-4", "\"B.Sc (Honors)\"" }
+                    span { class: "span-4", "\"B.Sc (Honours)\"" }
                     span { class: "span-4", "." }
                     span { class: "span-3", "to_owned" }
                     span { class: "span-1", "()" }
@@ -115,13 +115,13 @@ pub fn Education() -> Element {
 
                     span { class: "tab-2", "from" }
                     span { class: "span-4", " : " }
-                    span { class: "span-5", "Oct 2017" }
+                    span { class: "span-5", "2012" }
                     span { class: "span-4", "," }
                     br {}
 
                     span { class: "tab-2", "till" }
                     span { class: "span-4", " : " }
-                    span { class: "span-5", "Dec 2017" }
+                    span { class: "span-5", "2017" }
                     span { class: "span-4", "," }
                     br {}
 
