@@ -137,3 +137,26 @@ One document, appended per phase. Weights: P0 10 · P1 15 · P2 10 · P3 40 · P
 **Files touched:** `src/lib.rs` (Router context fix), `tailwind.css` (overflow-x-hidden, smooth scroll)
 
 **Phase progress: 100%** · **Total progress: 90%** (P0 10 + P1 15 + P2 10 + P3 40 + P4 15)
+
+## Phase 5 — Final cleanup & release build
+
+**Status:** ✅ complete — migration finished
+
+**Done:**
+- **Release build:** `dx build --release` succeeds; output copied to `docs/` for GitHub Pages (`dx` 0.7 puts release output in `target/dx/profile/release/web/public` and ignores the legacy `out_dir = "docs"` — the copy step is now documented in `PROJECT-STATUS.md` and in the deploy notes)
+- `docs/` refreshed with the Tailwind build (4.5 MB incl. hashed assets, no panic artifacts)
+- **`PROJECT-STATUS.md` rewritten** to reflect the new stack (Dioxus 0.7.10, Tailwind v4 + rust-ui components, Orange preset, router-context wrapper, Sheet nav, deploy workflow)
+- Graph updated (`graphify update .`)
+- No leftover references to `style/`, `main.scss`, or `main.css` remain in `src/` or `Dioxus.toml`
+
+**Migration summary (0% → 100%):**
+| Phase | What | Weight |
+|---|---|---|
+| P0 | Tailwind v4 wiring (npm, CLI, Dioxus.toml hooks) | 10 |
+| P1 | Orange preset theme + Victor Mono + custom variant/layer/source | 15 |
+| P2 | 7 dioxus-ui components + hooks pasted verbatim | 10 |
+| P3 | All 5 pages + navbar migrated; 1603 lines SCSS deleted | 40 |
+| P4 | Browser-verified 4 widths; fixed Router-context panic; overflow-x guard | 15 |
+| P5 | Release build to `docs/`, docs refresh, graph update | 10 |
+
+**Phase progress: 100%** · **Total progress: 100%** 🎉
