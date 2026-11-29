@@ -16,6 +16,7 @@
 
   /* Old copper-on-navy palette (from deleted SCSS $variables) as custom theme */
   /* Copper-on-navy: body copy white for readability, chrome/heading text copper */
+  --background: #1e1f31;
   --foreground: #ffffff;
   --card: #1e1f31;
   --card-foreground: #f08f53;

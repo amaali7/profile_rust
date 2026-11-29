@@ -3,7 +3,7 @@ use crate::components::ui::sheet::{
     SheetTrigger,
 };
 use dioxus::prelude::*;
-use icons::Menu;
+use icons::{Menu, Moon, Sun};
 
 const ITEMS: &[(&str, &str)] = &[
     ("p.home()", "#Home"),
@@ -29,16 +29,59 @@ pub fn NavBar() -> Element {
                         }
                     }
                 }
-                div { class: "md:hidden",
-                    Sheet {
-                        SheetTrigger { class: "h-10 w-10 px-0", Menu {} }
-                        SheetContent { direction: SheetDirection::Right,
-                            SheetHeader { SheetTitle { "Navigation" } }
-                            SheetBody { MobileNavLinks {} }
+                div { class: "flex items-center gap-2",
+                    ThemeToggle {}
+                    div { class: "md:hidden",
+                        Sheet {
+                            SheetTrigger { class: "h-10 w-10 px-0", Menu {} }
+                            SheetContent { direction: SheetDirection::Right,
+                                SheetHeader { SheetTitle { "Navigation" } }
+                                SheetBody { MobileNavLinks {} }
+                            }
                         }
                     }
                 }
             }
+        }
+    }
+}
+
+/// Light/dark toggle: script-driven (same pattern as Sheet) — toggles the
+/// `.light` class on <html> (stock Rust/UI light palette) and persists to
+/// localStorage. Sun/Moon icons swap via the hidden class.
+#[component]
+fn ThemeToggle() -> Element {
+    let script = r#"(function() {
+        const setup = () => {
+            const btn = document.getElementById('theme-toggle');
+            if (!btn) { setTimeout(setup, 50); return; }
+            if (btn.hasAttribute('data-initialized')) return;
+            btn.setAttribute('data-initialized', 'true');
+            const apply = () => {
+                const light = localStorage.getItem('theme') === 'light';
+                document.documentElement.classList.toggle('light', light);
+                const sun = document.getElementById('theme-icon-sun');
+                const moon = document.getElementById('theme-icon-moon');
+                if (sun) sun.classList.toggle('hidden', !light);
+                if (moon) moon.classList.toggle('hidden', light);
+            };
+            btn.addEventListener('click', () => {
+                localStorage.setItem('theme', document.documentElement.classList.contains('light') ? 'dark' : 'light');
+                apply();
+            });
+            apply();
+        };
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', setup); } else { setup(); }
+    })();"#;
+    rsx! {
+        script { "{script}" }
+        button {
+            id: "theme-toggle",
+            r#type: "button",
+            class: "inline-flex h-10 w-10 items-center justify-center rounded-md border border-border transition-colors hover:bg-accent",
+            "aria-label": "Toggle light/dark theme",
+            span { id: "theme-icon-moon", class: "hidden", Moon { class: "h-5 w-5" } }
+            span { id: "theme-icon-sun", class: "hidden", Sun { class: "h-5 w-5" } }
         }
     }
 }

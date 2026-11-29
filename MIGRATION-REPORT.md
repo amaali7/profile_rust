@@ -193,3 +193,14 @@ One document, appended per phase. Weights: P0 10 · P1 15 · P2 10 · P3 40 · P
 **Verified (Playwright, 1440 px):** body copy `white/90`, headings + nav links still copper `rgb(240,143,83)`, 0 page errors.
 
 **Phase progress: stays 100% · Total: 100%**
+
+## Addendum 3 — Light/dark theme toggle
+
+**Feature:** theme toggle button in the navbar (next to the mobile hamburger, all widths):
+- **Light theme = stock rust-ui/dioxus-ui `.light` block** already present in `tailwind.css` (Orange light palette) — no new colors authored
+- **`ThemeToggle` component** (`src/components/navbar.rs`), same script-driven pattern as Sheet: an inline script toggles the `light` class on `<html>`, persists to `localStorage.theme`, and swaps Sun/Moon icons (`icons` crate) via the `hidden` class. Default = dark (copper-on-navy); choice survives reload
+- Also fixed a regression from the token swap: `--background` had been dropped from `:root`, leaving the dark body transparent — restored `#1e1f31`
+
+**Verified (Playwright):** dark bg `rgb(30,31,49)` → click → light bg `lab(100 0 0)` + `localStorage.theme=light` → reload keeps light → click → back to navy. 0 page errors. `cargo check` clean.
+
+**Total progress: 100%** (post-migration features)
