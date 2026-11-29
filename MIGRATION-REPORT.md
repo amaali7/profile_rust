@@ -82,3 +82,32 @@ One document, appended per phase. Weights: P0 10 · P1 15 · P2 10 · P3 40 · P
 **Files touched:** `src/components/ui/*` (8 new files), `src/components/mod.rs`, `src/lib.rs`, `Cargo.toml`, `Cargo.lock`
 
 **Phase progress: 100%** · **Total progress: 35%** (P0 10 + P1 15 + P2 10)
+
+---
+
+## Phase 3 — Page-by-page migration
+
+**Status:** ✅ complete — all 5 sections migrated, entire SCSS layer deleted
+
+**Done (1603 lines of SCSS → Tailwind utilities + dioxus-ui components):**
+- **`navbar.rs`** — rewritten: sticky `header` (bg-background, border-b), syntax-colored mono logo, desktop anchor links (Tailwind hover states), mobile = **Sheet** (right drawer, hamburger via `icons::Menu`) with `MobileNavLinks` consuming `SheetContext` so every link closes the drawer on click. Dropped the old checkbox-hack hamburger and the `menu_open` signal plumbing — `NavBar` now takes no props
+- **`lib.rs`** — simplified to `NavBar {}` (no items/signal), removed `main.scss` link
+- **`home.rs`** — hero: ferris wheel + **Card** (CardTitle/Description/Content/Footer) with **Button (Outline, href)** for the resume. Wheel loop collapsed 8 hardcoded cabins into `for i in 1..9` with a `--i` CSS var; wheel CSS ported to a 40-line custom block in `tailwind.css` (one keyframe, `--wheel` size var, 2 media queries — replaces ~200 lines)
+- **`experience.rs`** — 7 entries via a single `ExperienceCard` component on **Card**s in a responsive flex grid; `SectionTitle` (bordered, hover-fill) ported as utilities
+- **`skills.rs`** — 4 category **Card**s in a `grid-cols-1 sm:2 lg:4` grid, skills as **Badge (Secondary)** chips
+- **`education.rs`** — slideshow (use_interval kept) + code block as a mono **Card** with a title bar; syntax colors are now utility classes (text-primary/sky-400/violet-400/yellow-300/zinc-500) via two small `CodeField`/`CodeValue` components — kills the old 5-mixin CodeSchema indirection
+- **`info.rs`** — reference **Card**s + contact **Card** with **Button (Outline)** links; `id="Info"`/`id="Contact"` anchors kept
+- **Deleted `style/` entirely** (all 11 files incl. the 251-line `mixin.scss` breakpoint machinery); `Dioxus.toml` watch list updated (`style` → `tailwind.css`)
+
+**Design decisions:** the NavigationMenu component was deliberately not used — its hover-dropdown model doesn't fit plain anchor links; plain styled links are simpler and correct (noted for the report). Old copper/navy palette replaced by the Orange preset as agreed; code-accent colors kept as fixed Tailwind palette colors (orthogonal to theme).
+
+**Verified:**
+- `cargo check` clean (0 errors / 0 warnings)
+- Fresh `dx serve` build OK (9.5s), page HTTP 200
+- `assets/tailwind.css` (33.8 KB) generates all migrated classes incl. responsive variants (`md:flex`, `lg:grid-cols-4`), arbitrary values (`hover:scale-[1.02]`, `z-90`), theme colors, and the wheel CSS
+
+**Files touched:** all 6 page/component files, `src/lib.rs`, `tailwind.css`, `Dioxus.toml`, deleted `style/` (11 files)
+
+**Not yet verified:** pixel-level visual check in a real browser (Phase 4 covers responsive verification at 4 widths).
+
+**Phase progress: 100%** · **Total progress: 75%** (P0 10 + P1 15 + P2 10 + P3 40)

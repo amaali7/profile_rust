@@ -6,7 +6,7 @@ before_build_command = "npm run css:build"
 [web]
 watch = [
     "images",
-    "style",
+    "tailwind.css",
 ]
 
 

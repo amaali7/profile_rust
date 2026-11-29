@@ -1,72 +1,84 @@
+use crate::components::ui::sheet::{
+    Sheet, SheetBody, SheetContent, SheetContext, SheetDirection, SheetHeader, SheetTitle,
+    SheetTrigger,
+};
 use dioxus::prelude::*;
+use icons::Menu;
 
-/// A parameterized navbar
+const ITEMS: &[(&str, &str)] = &[
+    ("p.home()", "#Home"),
+    ("p.experience()", "#Experience"),
+    ("p.skills()", "#Skills"),
+    ("p.education()", "#Education"),
+    ("p.info()", "#Info"),
+];
+
+/// Sticky top navbar: logo + anchor links on desktop, Sheet drawer on mobile.
 #[component]
-pub fn NavBar(children: Element, check: Signal<bool>) -> Element {
+pub fn NavBar() -> Element {
     rsx! {
-        NavBarLogo {}
-        NavBarButton { check }
-        div { class: "nav-link", {children} }
-    }
-}
-
-/// Mobile hamburger toggle for the navbar
-#[component]
-pub fn NavBarButton(check: Signal<bool>) -> Element {
-    let checked = check();
-
-    rsx! {
-        input {
-            r#type: "checkbox",
-            id: "nav-check",
-            checked: checked,
-            oninput: move |event| check.set(event.checked())
-        }
-        div {
-            class: "nav-btn",
-            label {
-                r#for: "nav-check",
-                span {}
-                span {}
-                span {}
-            }
-        }
-    }
-}
-
-/// A parameterized navbar item
-#[component]
-pub fn NavBarItem(text: String, link: String, check: Signal<bool>) -> Element {
-    rsx! {
-        a {
-            href: "{link}",
-            onclick: move |_| check.set(!check()),
-            "{text}"
-        }
-    }
-}
-
-/// Navbar logo linking to the profile repository
-#[component]
-pub fn NavBarLogo() -> Element {
-    rsx! {
-        div { class: "current-part",
-            div { class: "nav-logo",
-                a {
-                    target: "_blank",
-                    href: "https://github.com/amaali7/profile_rust",
-                    span { class: "span-2", "let " }
-                    span { class: "span-1", "p" }
-                    span { class: "span-2", " = " }
-                    span { class: "span-1", "Profile" }
-                    span { class: "span-5", "::" }
-                    span { class: "span-4", "<" }
-                    span { class: "span-1", "Me" }
-                    span { class: "span-4", ">" }
-                    span { class: "span-1", "()" }
-                    span { class: "span-2", ";" }
+        header { class: "sticky top-0 z-90 border-b border-border bg-background",
+            div { class: "mx-auto flex h-14 max-w-6xl items-center justify-between px-4",
+                NavBarLogo {}
+                nav { class: "hidden items-center gap-1 md:flex",
+                    for (text, link) in ITEMS {
+                        a {
+                            href: "{link}",
+                            class: "rounded-md px-4 py-2 text-sm font-medium text-foreground/70 transition-colors hover:bg-accent hover:text-foreground",
+                            "{text}"
+                        }
+                    }
+                }
+                div { class: "md:hidden",
+                    Sheet {
+                        SheetTrigger { class: "h-10 w-10 px-0", Menu {} }
+                        SheetContent { direction: SheetDirection::Right,
+                            SheetHeader { SheetTitle { "Navigation" } }
+                            SheetBody { MobileNavLinks {} }
+                        }
+                    }
                 }
             }
+        }
+    }
+}
+
+/// Mobile nav links; each closes the Sheet on click via data-sheet-close.
+#[component]
+fn MobileNavLinks() -> Element {
+    let ctx = use_context::<SheetContext>();
+    rsx! {
+        nav { class: "flex flex-col",
+            for (text, link) in ITEMS {
+                a {
+                    href: "{link}",
+                    "data-sheet-close": "{ctx.target_id}",
+                    class: "rounded-md px-3 py-3 text-base font-medium text-foreground/70 transition-colors hover:bg-accent hover:text-foreground",
+                    "{text}"
+                }
+            }
+        }
+    }
+}
+
+/// Navbar logo linking to the profile repository (code-style, syntax colored).
+#[component]
+fn NavBarLogo() -> Element {
+    rsx! {
+        a {
+            class: "font-mono text-lg font-bold text-primary transition-transform hover:scale-105",
+            target: "_blank",
+            href: "https://github.com/amaali7/profile_rust",
+            span { class: "text-zinc-500", "let " }
+            "p"
+            span { class: "text-zinc-500", " = " }
+            "Profile"
+            span { class: "text-yellow-300", "::" }
+            span { class: "text-violet-400", "<" }
+            "Me"
+            span { class: "text-violet-400", ">" }
+            "()"
+            span { class: "text-zinc-500", ";" }
         }
     }
 }

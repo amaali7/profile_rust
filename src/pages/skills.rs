@@ -1,49 +1,32 @@
+use crate::components::ui::badge::Badge;
+use crate::components::ui::badge::BadgeVariant;
+use crate::components::ui::card::{Card, CardContent, CardHeader, CardTitle};
 use dioxus::prelude::*;
 
-/// Skills page — listing matched to the portfolio skills grid.
+/// Skills page — categories of skill badges in a responsive grid.
 #[component]
 pub fn Skills() -> Element {
     rsx! {
-        section { id: "Skills", class: "page-section skills-page",
-            div { class: "skills-column",
-                h1 { class: "rounded-header", "Backend" }
-                h6 { class: "skill", "Rust" }
-                h6 { class: "skill", "Axum" }
-                h6 { class: "skill", "Tokio" }
-                h6 { class: "skill", "PostgreSQL" }
-                h6 { class: "skill", "SQLx" }
-                h6 { class: "skill", "REST APIs" }
-                h6 { class: "skill", "SQL Server" }
+        section { id: "Skills", class: "w-full px-4 py-20",
+            div { class: "mx-auto grid max-w-6xl grid-cols-1 justify-center gap-6 sm:grid-cols-2 lg:grid-cols-4",
+                SkillColumn { title: "Backend", skills: &["Rust", "Axum", "Tokio", "PostgreSQL", "SQLx", "REST APIs", "SQL Server"] }
+                SkillColumn { title: "GIS", skills: &["ArcGIS JS API", "ArcGIS REST", "Raster Processing", "Image Services", "Spatial Visualization", "Remote Sensing", "Python Automation"] }
+                SkillColumn { title: "Frontend & Infra", skills: &["Dioxus", "React", "JavaScript", "HTML / CSS", "NixOS", "deploy-rs", "Linux / Git"] }
+                SkillColumn { title: "Security & IoT", skills: &["RBAC / ABAC", "JWT Auth", "Tenant Isolation", "ESP32 / ESP8266", "Raspberry Pi", "Firmware", "IoT Integration"] }
             }
-            div { class: "skills-column",
-                h1 { class: "rounded-header", "GIS" }
-                h6 { class: "skill", "ArcGIS JS API" }
-                h6 { class: "skill", "ArcGIS REST" }
-                h6 { class: "skill", "Raster Processing" }
-                h6 { class: "skill", "Image Services" }
-                h6 { class: "skill", "Spatial Visualization" }
-                h6 { class: "skill", "Remote Sensing" }
-                h6 { class: "skill", "Python Automation" }
-            }
-            div { class: "skills-column",
-                h1 { class: "rounded-header", "Frontend & Infra" }
-                h6 { class: "skill", "Dioxus" }
-                h6 { class: "skill", "React" }
-                h6 { class: "skill", "JavaScript" }
-                h6 { class: "skill", "HTML / CSS" }
-                h6 { class: "skill", "NixOS" }
-                h6 { class: "skill", "deploy-rs" }
-                h6 { class: "skill", "Linux / Git" }
-            }
-            div { class: "skills-column",
-                h1 { class: "rounded-header", "Security & IoT" }
-                h6 { class: "skill", "RBAC / ABAC" }
-                h6 { class: "skill", "JWT Auth" }
-                h6 { class: "skill", "Tenant Isolation" }
-                h6 { class: "skill", "ESP32 / ESP8266" }
-                h6 { class: "skill", "Raspberry Pi" }
-                h6 { class: "skill", "Firmware" }
-                h6 { class: "skill", "IoT Integration" }
+        }
+    }
+}
+
+#[component]
+fn SkillColumn(title: &'static str, skills: &'static [&'static str]) -> Element {
+    rsx! {
+        Card { class: "transition-transform hover:scale-[1.02]",
+            CardHeader { CardTitle { class: "text-center font-light text-primary", "{title}" } }
+            CardContent { class: "flex flex-wrap justify-center gap-2",
+                for skill in skills {
+                    Badge { variant: BadgeVariant::Secondary, "{skill}" }
+                }
             }
         }
     }
