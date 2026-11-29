@@ -44,20 +44,20 @@ pub fn Education() -> Element {
                         CodeField { tab: 1, name: "till", kind: "Date" }
 
                         span { class: "text-primary", "}}" }
-                        span { class: "text-violet-400", ";" }
+                        span { class: "text-[#7d53f0]", ";" }
                         br {}
                         br {}
 
                         span { class: "text-primary", "impl" }
                         " Default"
-                        span { class: "text-violet-400", " for " }
+                        span { class: "text-[#7d53f0]", " for " }
                         "Education"
                         span { class: "text-primary", " {{" }
                         br {}
 
-                        span { class: "text-violet-400 ml-4", "fn" }
+                        span { class: "text-[#7d53f0] ml-4", "fn" }
                         span { class: "text-primary", " default() " }
-                        span { class: "text-violet-400", "-> " }
+                        span { class: "text-[#7d53f0]", "-> " }
                         "Self"
                         span { class: "text-primary", " {{" }
                         br {}
@@ -88,10 +88,10 @@ pub fn Education() -> Element {
 fn CodeField(tab: i32, name: &'static str, kind: &'static str) -> Element {
     let indent = if tab == 1 { "ml-4" } else { "ml-8" };
     rsx! {
-        span { class: "{indent} inline-block text-zinc-500", "{name}" }
-        span { class: "text-violet-400", ":" }
+        span { class: "{indent} inline-block text-[#968a83]", "{name}" }
+        span { class: "text-[#7d53f0]", ":" }
         span { class: "text-primary", "{kind}" }
-        span { class: "text-violet-400", "," }
+        span { class: "text-[#7d53f0]", "," }
         br {}
     }
 }
@@ -100,14 +100,14 @@ fn CodeField(tab: i32, name: &'static str, kind: &'static str) -> Element {
 fn CodeValue(tab: i32, name: &'static str, value: &'static str, #[props(default = false)] numeric: bool) -> Element {
     let indent = if tab == 1 { "ml-4" } else { "ml-8" };
     rsx! {
-        span { class: "{indent} inline-block text-zinc-500", "{name}" }
-        span { class: "text-violet-400", " : " }
-        span { class: if numeric { "text-yellow-300" } else { "text-sky-400" }, "{value}" }
+        span { class: "{indent} inline-block text-[#968a83]", "{name}" }
+        span { class: "text-[#7d53f0]", " : " }
+        span { class: if numeric { "text-[#f0ed53]" } else { "text-[#53d8f0]" }, "{value}" }
         if !numeric {
-            span { class: "text-sky-400", ".to_owned" }
+            span { class: "text-[#53d8f0]", ".to_owned" }
             span { class: "text-primary", "()" }
         }
-        span { class: "text-violet-400", "," }
+        span { class: "text-[#7d53f0]", "," }
         br {}
     }
 }

@@ -160,3 +160,26 @@ One document, appended per phase. Weights: P0 10 · P1 15 · P2 10 · P3 40 · P
 | P5 | Release build to `docs/`, docs refresh, graph update | 10 |
 
 **Phase progress: 100%** · **Total progress: 100%** 🎉
+
+## Addendum — Old copper-on-navy palette restored as custom theme
+
+**Change:** Orange preset colors replaced with the original SCSS palette (`$variables` from the deleted `style/`), mapped onto the same theme vars — structure untouched:
+
+| Theme var | Old SCSS | Value |
+|---|---|---|
+| `--background` / `--card` / `--popover` | `$deep-blue` | `#1e1f31` |
+| `--foreground` (chrome/headings) | `$color-text` | `#f08f53` copper |
+| `--card-foreground` (body copy) | `$color-text-body` | `#ffffff` |
+| `--primary` / `--secondary` (+fgs) | `$orang` / `$color-on-accent` | `#f08f53` on white |
+| `--muted` / `--accent` | `$trans-black` | `rgba(0,0,0,0.29)` |
+| `--muted-foreground` | `$light-gray` | `#aba9b4` |
+| `--border` / `--input` / `--ring` | `$color-border` | `#f08f53` copper |
+| `--selection` | `$trans-orang` | `#f08f53cb` |
+| `--chart-1..5` | `$orang`, `$light-orang`, code accents | copper, soft copper, `#53d8f0`, `#7d53f0`, `#f0ed53` |
+
+- Exact old **code-accent colors** restored in navbar logo + education code block (`text-[#53d8f0]` blue, `text-[#7d53f0]` purple, `text-[#f0ed53]` yellow, `text-[#968a83]` gray — replacing the sky/violet/yellow/zinc approximations)
+- Light-theme block and everything else in `tailwind.css` unchanged; Victor Mono kept
+
+**Verified (Playwright, 1440 px):** body bg `rgb(30,31,49)`, chrome text copper `rgb(240,143,83)`, card borders copper, skill Badge = copper bg + white text (exactly the old chips), 0 page errors.
+
+**Phase progress: stays 100% · Total: 100%** (palette swap is post-migration polish)

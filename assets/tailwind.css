@@ -767,6 +767,18 @@
   .whitespace-nowrap {
     white-space: nowrap;
   }
+  .text-\[\#7d53f0\] {
+    color: #7d53f0;
+  }
+  .text-\[\#53d8f0\] {
+    color: #53d8f0;
+  }
+  .text-\[\#968a83\] {
+    color: #968a83;
+  }
+  .text-\[\#f0ed53\] {
+    color: #f0ed53;
+  }
   .text-accent-foreground {
     color: var(--accent-foreground);
   }
@@ -1537,31 +1549,31 @@
   --radius: 0.625rem;
   --font-sans: "Victor Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
   --font-mono: "Victor Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
-  --background: oklch(0.18 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.269 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.47 0.157 37.304);
-  --primary-foreground: oklch(0.98 0.016 73.684);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #1e1f31;
+  --foreground: #f08f53;
+  --card: #1e1f31;
+  --card-foreground: #ffffff;
+  --popover: #1e1f31;
+  --popover-foreground: #ffffff;
+  --primary: #f08f53;
+  --primary-foreground: #ffffff;
+  --secondary: #f08f53;
+  --secondary-foreground: #ffffff;
+  --muted: rgba(0, 0, 0, 0.29);
+  --muted-foreground: #aba9b4;
+  --accent: rgba(0, 0, 0, 0.29);
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.837 0.128 66.29);
-  --chart-2: oklch(0.705 0.213 47.604);
-  --chart-3: oklch(0.646 0.222 41.116);
-  --chart-4: oklch(0.553 0.195 38.402);
-  --chart-5: oklch(0.47 0.157 37.304);
-  --selection: oklch(0.55 0.18 55);
-  --selection-foreground: oklch(0.205 0 0);
+  --border: #f08f53;
+  --input: #f08f53;
+  --ring: #f08f53;
+  --chart-1: #f08f53;
+  --chart-2: #f8ccb1;
+  --chart-3: #53d8f0;
+  --chart-4: #7d53f0;
+  --chart-5: #f0ed53;
+  --selection: #f08f53cb;
+  --selection-foreground: #ffffff;
 }
 .light {
   --background: oklch(1 0 0);

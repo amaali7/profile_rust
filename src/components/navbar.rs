@@ -69,16 +69,16 @@ fn NavBarLogo() -> Element {
             class: "font-mono text-lg font-bold text-primary transition-transform hover:scale-105",
             target: "_blank",
             href: "https://github.com/amaali7/profile_rust",
-            span { class: "text-zinc-500", "let " }
+            span { class: "text-[#968a83]", "let " }
             "p"
-            span { class: "text-zinc-500", " = " }
+            span { class: "text-[#968a83]", " = " }
             "Profile"
-            span { class: "text-yellow-300", "::" }
-            span { class: "text-violet-400", "<" }
+            span { class: "text-[#f0ed53]", "::" }
+            span { class: "text-[#7d53f0]", "<" }
             "Me"
-            span { class: "text-violet-400", ">" }
+            span { class: "text-[#7d53f0]", ">" }
             "()"
-            span { class: "text-zinc-500", ";" }
+            span { class: "text-[#968a83]", ";" }
         }
     }
 }
