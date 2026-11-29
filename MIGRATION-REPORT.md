@@ -36,3 +36,29 @@ One document, appended per phase. Weights: P0 10 · P1 15 · P2 10 · P3 40 · P
 **No visual change yet** — Tailwind preflight loads, SCSS still owns all styling.
 
 **Phase progress: 100%** · **Total progress: 10%**
+
+---
+
+## Phase 1 — Theme: Rust/UI Orange preset + Victor Mono
+
+**Status:** ✅ complete
+
+**Done:**
+- `tailwind.css` now carries the **Rust/UI Orange preset** — values taken verbatim from their `color_theme_picker.rs` (`--primary oklch(0.47 0.157 37.304)` dark / `oklch(0.553 0.195 38.402)` light) over their base variable set (background, card, popover, muted, accent, destructive, border, input, ring, chart-1..5, selection)
+- Site is dark-only, so the **Orange dark palette lives in `:root`** (no `.dark` gating = no theme flash, no index.html hacks); a stock **`.light`** block is included for a future Theme Toggle component
+- **Victor Mono kept**: set as `--font-sans` **and** `--font-mono` (full fallback stack preserved from old SCSS)
+- Font load moved from a render-blocking `@import` in `main.scss` to `<link rel="preconnect">` + `<link rel="stylesheet">` in `src/lib.rs` head — same weights (300–700, italics)
+- `@custom-variant dark` + `@theme inline` mappings (colors, radii from `--radius: 0.625rem`) + `@layer base` (border/outline defaults, selection color, body bg/foreground)
+- `@source "./src/**/*.rs"` — Tailwind now scans rsx for utility classes
+
+**Deliberately skipped (not used by our component set):** their sidenav/chart-rgb/success/warning/info/slider vars, scrollbar utilities, shimmer, bottom-nav utilities — their docs-site extras, not part of the theme. Nothing in Phases 2–4 needs them.
+
+**Verified:**
+- `npm run css:build` clean → `assets/tailwind.css` (10.5 KB minified: preflight + theme only, as expected pre-migration)
+- `cargo check` green
+- `dx serve` fresh build (9.3s): hashed `tailwind-*.css` in the serve dir contains Victor Mono + Orange dark `--primary` (minifier rewrites oklch→lab, expected)
+- No visual change yet: `main.scss` still loads after tailwind and wins on body/typography
+
+**Files touched:** `tailwind.css` (theme), `src/lib.rs` (font links), `style/main.scss` (removed @import)
+
+**Phase progress: 100%** · **Total progress: 25%** (P0 10 + P1 15)
