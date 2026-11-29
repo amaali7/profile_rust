@@ -3,6 +3,10 @@ use dioxus::prelude::*;
 mod components;
 mod pages;
 
+pub mod ui {
+    pub use crate::components::ui::*;
+}
+
 // Top-Level pages
 use crate::components::navbar::{NavBar, NavBarItem};
 use crate::pages::education::Education;
