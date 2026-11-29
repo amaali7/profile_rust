@@ -15,12 +15,12 @@
   --font-mono: "Victor Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 
   /* Old copper-on-navy palette (from deleted SCSS $variables) as custom theme */
-  --background: #1e1f31;
-  --foreground: #f08f53;
+  /* Copper-on-navy: body copy white for readability, chrome/heading text copper */
+  --foreground: #ffffff;
   --card: #1e1f31;
-  --card-foreground: #ffffff;
+  --card-foreground: #f08f53;
   --popover: #1e1f31;
-  --popover-foreground: #ffffff;
+  --popover-foreground: #f08f53;
   --primary: #f08f53;
   --primary-foreground: #ffffff;
   --secondary: #f08f53;

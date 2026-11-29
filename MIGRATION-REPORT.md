@@ -183,3 +183,13 @@ One document, appended per phase. Weights: P0 10 · P1 15 · P2 10 · P3 40 · P
 **Verified (Playwright, 1440 px):** body bg `rgb(30,31,49)`, chrome text copper `rgb(240,143,83)`, card borders copper, skill Badge = copper bg + white text (exactly the old chips), 0 page errors.
 
 **Phase progress: stays 100% · Total: 100%** (palette swap is post-migration polish)
+
+## Addendum 2 — Text token swap for readability
+
+**Change:** swapped `--foreground` ↔ `--card-foreground` (same two colors, no additions):
+- `--foreground` = **white** — body copy (`text-foreground/90` paragraphs) now reads high-contrast on navy instead of copper-on-navy
+- `--card-foreground` / `--popover-foreground` = **copper** — in-card chrome text; headings/accents keep `text-primary` (copper) everywhere, so the accent hierarchy is unchanged, only paragraph readability improves
+
+**Verified (Playwright, 1440 px):** body copy `white/90`, headings + nav links still copper `rgb(240,143,83)`, 0 page errors.
+
+**Phase progress: stays 100% · Total: 100%**

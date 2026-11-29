@@ -812,20 +812,8 @@
   .text-secondary-foreground {
     color: var(--secondary-foreground);
   }
-  .text-sky-400 {
-    color: var(--color-sky-400);
-  }
-  .text-violet-400 {
-    color: var(--color-violet-400);
-  }
   .text-white {
     color: var(--color-white);
-  }
-  .text-yellow-300 {
-    color: var(--color-yellow-300);
-  }
-  .text-zinc-500 {
-    color: var(--color-zinc-500);
   }
   .underline {
     text-decoration-line: underline;
@@ -1549,12 +1537,11 @@
   --radius: 0.625rem;
   --font-sans: "Victor Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
   --font-mono: "Victor Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
-  --background: #1e1f31;
-  --foreground: #f08f53;
+  --foreground: #ffffff;
   --card: #1e1f31;
-  --card-foreground: #ffffff;
+  --card-foreground: #f08f53;
   --popover: #1e1f31;
-  --popover-foreground: #ffffff;
+  --popover-foreground: #f08f53;
   --primary: #f08f53;
   --primary-foreground: #ffffff;
   --secondary: #f08f53;
