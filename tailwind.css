@@ -102,6 +102,10 @@
   ::selection {
     @apply bg-selection text-selection-foreground;
   }
+  html {
+    @apply overflow-x-hidden;
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-background text-foreground;
   }

@@ -111,3 +111,29 @@ One document, appended per phase. Weights: P0 10 · P1 15 · P2 10 · P3 40 · P
 **Not yet verified:** pixel-level visual check in a real browser (Phase 4 covers responsive verification at 4 widths).
 
 **Phase progress: 100%** · **Total progress: 75%** (P0 10 + P1 15 + P2 10 + P3 40)
+
+## Phase 4 — Layout standardization + responsive verification
+
+**Status:** ✅ complete — verified in a real browser (Chromium 138 via Playwright, nix-shell) at 4 widths
+
+**Bug found & fixed during verification:**
+- **`Link must have access to a parent router` panic** — dioxus-ui's `Button { href }` renders a dioxus `Link`, which requires Router context the old anchor-based app never provided. Fixed by wrapping the whole app in a minimal one-route `Router::<Route>` (`/` → `SiteRoot` renders head + all sections); the site stays anchor-based, the Router exists only to supply context (`src/lib.rs`).
+
+**Responsive verification (375 / 768 / 1024 / 1440 px):**
+- ✅ **0 console errors** at all 4 widths (Playwright console + pageerror listeners)
+- ✅ Dark Orange theme active everywhere (`body` bg `lab(5.27 0 0)` ≈ near-black)
+- ✅ **Victor Mono** applied site-wide (`--font-sans`)
+- ✅ All 5 section anchors present (`#Home #Experience #Skills #Education #Info`)
+- ✅ **Mobile drawer (Sheet)**: trigger opens (`data-state=open`, backdrop visible), any nav link closes it **and** navigates to its anchor (verified programmatically)
+- ✅ **No horizontal overflow**: scrollWidth == innerWidth at 768/1024/1440; at 375 px the only off-screen elements are the dev-mode dx-toast and the closed Sheet (both `position:fixed`, both absent/hidden in release). Restored `overflow-x-hidden` + `scroll-behavior: smooth` on `html` in `tailwind.css` so even dev-mode can't scroll sideways
+
+**Layout standardization (carried from Phase 3 pages, confirmed here):**
+- Sections use consistent `max-w-6xl mx-auto px-*` containers and uniform vertical rhythm
+- Standard Tailwind breakpoints (`sm/md/lg`) replace the old 5-mixin SCSS breakpoint system
+- Anchor navigation accounts for the sticky navbar via section scroll margins
+
+**Tooling note:** visual QA done headlessly with `playwright-core` driving nix-shell Chromium (`--no-sandbox`); playwright's bundled Chromium lacks NixOS system libs, and raw `chromium --screenshot` timing is unreliable for wasm — Playwright's `networkidle` + wait is the reliable path.
+
+**Files touched:** `src/lib.rs` (Router context fix), `tailwind.css` (overflow-x-hidden, smooth scroll)
+
+**Phase progress: 100%** · **Total progress: 90%** (P0 10 + P1 15 + P2 10 + P3 40 + P4 15)

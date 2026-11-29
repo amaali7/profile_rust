@@ -1581,6 +1581,10 @@
     background-color: var(--selection);
     color: var(--selection-foreground);
   }
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--background);
     color: var(--foreground);

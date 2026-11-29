@@ -15,8 +15,23 @@ use crate::pages::home::Home;
 use crate::pages::info::Info;
 use crate::pages::skills::Skills;
 
+// dioxus-ui Button{href} renders a dioxus Link, which needs a Router context —
+// this one-route Router exists only to provide it (the site itself is anchor-based).
+#[derive(Routable, Clone, PartialEq)]
+enum Route {
+    #[route("/")]
+    SiteRoot {},
+}
+
 #[component]
 pub fn App() -> Element {
+    rsx! {
+        Router::<Route> {}
+    }
+}
+
+#[component]
+fn SiteRoot() -> Element {
     rsx! {
         // Document head metadata
         head {
@@ -29,7 +44,6 @@ pub fn App() -> Element {
             link { rel: "stylesheet", href: asset!("/assets/tailwind.css") }
         }
 
-        // Main content with router
         main {
             NavBar {}
 
