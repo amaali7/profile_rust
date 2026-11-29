@@ -1,4 +1,7 @@
 [application]
+# Generate Tailwind CSS before serving/building (Tailwind v4 CLI, mirrors rust-ui/dioxus-ui setup)
+before_dev_command = "npm run css"
+before_build_command = "npm run css:build"
 
 [web]
 watch = [

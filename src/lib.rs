@@ -21,6 +21,7 @@ pub fn App() -> Element {
             title { "Abdallah Ali | Geospatial Software Engineer" }
             meta { charset: "UTF-8" }
             meta { name: "viewport", content: "width=device-width, initial-scale=1.0" }
+            link { rel: "stylesheet", href: asset!("/assets/tailwind.css") }
             link { rel: "stylesheet", href: asset!("/style/main.scss") }
         }
 
