@@ -32,7 +32,7 @@ pub fn Home() -> Element {
             div { class: "text",
                 Card { class: "w-full max-w-xl",
                     CardHeader {
-                        CardTitle { class: "font-mono text-primary", "p.home()" }
+                        CardTitle { class: "font-mono text-primary", "Summary" }
                         CardDescription { "Geospatial Software Engineer · Rust Backend" }
                     }
                     CardContent {
