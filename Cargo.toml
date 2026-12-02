@@ -12,6 +12,9 @@ dioxus-sdk = { version = "0.7.0", features = ["time"] }
 tokio = { version = "1.0", features = ["rt", "time"] }
 tw_merge = { version = "0.1", features = ["debug"] }
 icons = { version = "0.18", features = ["dioxus"] }
+# Only the MediaQueryList feature is used here (reduced-motion guard for the
+# slideshow); dioxus-web already pulls web-sys 0.3.x, so this adds no new crate.
+web-sys = { version = "0.3", features = ["MediaQueryList"] }
 
 [features]
 default = ["web"]

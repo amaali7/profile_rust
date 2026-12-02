@@ -3935,6 +3935,7 @@ dependencies = [
  "icons",
  "tokio",
  "tw_merge",
+ "web-sys",
 ]
 
 [[package]]

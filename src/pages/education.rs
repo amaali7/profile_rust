@@ -12,9 +12,17 @@ pub fn Education() -> Element {
         asset!("/images/uofk-slide3.jpg"),
     ];
 
-    // Advance the slideshow every 2 seconds
+    // Advance the slideshow every 2 seconds.
+    // Respect prefers-reduced-motion: skip the advance so the slide stays on
+    // the first image for users who disable animation. Re-evaluates live, so a
+    // mid-session OS toggle pauses or resumes the slideshow.
     use_interval(Duration::from_secs(2), move |()| {
-        image.set((image() + 1) % images.len());
+        let allow_motion = web_sys::window()
+            .and_then(|window| window.match_media("(prefers-reduced-motion: no-preference)").ok().flatten())
+            .is_none_or(|mql| mql.matches());
+        if allow_motion {
+            image.set((image() + 1) % images.len());
+        }
     });
     rsx! {
         section { id: "Education",
