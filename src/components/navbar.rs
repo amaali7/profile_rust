@@ -9,8 +9,8 @@ const ITEMS: &[(&str, &str)] = &[
     ("Home", "#Home"),
     ("Experience", "#Experience"),
     ("Skills", "#Skills"),
-    ("Education)", "#Education"),
-    ("Info)", "#Info"),
+    ("Education", "#Education"),
+    ("Info", "#Info"),
 ];
 
 /// Sticky top navbar: logo + anchor links on desktop, Sheet drawer on mobile.
