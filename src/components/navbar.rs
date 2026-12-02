@@ -111,7 +111,7 @@ fn NavBarLogo() -> Element {
         a {
             class: "font-mono text-lg font-bold text-primary transition-transform hover:scale-105",
             target: "_blank",
-            href: "https://github.com/amaali7/profile_rust",
+            href: "https://www.amaali7.tech",
             span { class: "text-[#968a83]", "let " }
             "p"
             span { class: "text-[#968a83]", " = " }
