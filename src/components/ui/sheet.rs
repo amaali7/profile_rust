@@ -102,6 +102,8 @@ pub fn SheetContent(
 
     let tid = target_id.clone();
     let bid = backdrop_id.clone();
+    let title_id = format!("{target_id}_title");
+
     let script = format!(
         r#"(function() {{
         const setup = () => {{
@@ -111,24 +113,47 @@ pub fn SheetContent(
             if (!sheet || !backdrop || !trigger) {{ setTimeout(setup, 50); return; }}
             if (sheet.hasAttribute('data-initialized')) return;
             sheet.setAttribute('data-initialized', 'true');
+
+            const focusable = () => sheet.querySelectorAll(
+                'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+            );
+
             const open = () => {{
                 sheet.setAttribute('data-state', 'open');
                 backdrop.setAttribute('data-state', 'open');
+                sheet.setAttribute('aria-hidden', 'false');
                 sheet.style.pointerEvents = 'auto';
                 backdrop.style.pointerEvents = 'auto';
                 if (window.ScrollLock) window.ScrollLock.lock();
+                const first = focusable()[0] || sheet;
+                first.focus();
             }};
             const close = () => {{
                 sheet.setAttribute('data-state', 'closed');
                 backdrop.setAttribute('data-state', 'closed');
+                sheet.setAttribute('aria-hidden', 'true');
                 sheet.style.pointerEvents = 'none';
                 backdrop.style.pointerEvents = 'none';
                 if (window.ScrollLock) window.ScrollLock.unlock(300);
+                trigger.focus();
             }};
+
             trigger.addEventListener('click', open);
             sheet.querySelectorAll('[data-sheet-close]').forEach(b => b.addEventListener('click', close));
             backdrop.addEventListener('click', () => {{ if (sheet.getAttribute('data-backdrop') === 'auto') close(); }});
-            document.addEventListener('keydown', e => {{ if (e.key === 'Escape' && sheet.getAttribute('data-state') === 'open') {{ e.preventDefault(); close(); }} }});
+
+            document.addEventListener('keydown', e => {{
+                if (sheet.getAttribute('data-state') !== 'open') return;
+                if (e.key === 'Escape') {{ e.preventDefault(); close(); return; }}
+                if (e.key === 'Tab') {{
+                    const items = focusable();
+                    if (items.length === 0) {{ e.preventDefault(); sheet.focus(); return; }}
+                    const first = items[0];
+                    const last = items[items.length - 1];
+                    if (e.shiftKey && document.activeElement === first) {{ e.preventDefault(); last.focus(); }}
+                    else if (!e.shiftKey && document.activeElement === last) {{ e.preventDefault(); first.focus(); }}
+                }}
+            }});
         }};
         if (document.readyState === 'loading') {{ document.addEventListener('DOMContentLoaded', setup); }} else {{ setup(); }}
     }})();"#
@@ -141,10 +166,16 @@ pub fn SheetContent(
             class: "fixed inset-0 z-60 bg-black/50 pointer-events-none opacity-0 transition-opacity duration-300 data-[state=open]:opacity-100",
             "data-state": "closed",
             "data-backdrop": "{backdrop_behavior}",
+            "aria-hidden": "true",
         }
         div {
             "data-name": "SheetContent",
             id: "{target_id}",
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-labelledby": "{title_id}",
+            "aria-hidden": "true",
+            tabindex: "-1",
             class: "{c}",
             "data-state": "closed",
             style: "pointer-events: none;",
@@ -153,6 +184,7 @@ pub fn SheetContent(
                 class: "{close_btn_class}",
                 "data-sheet-close": "{target_id}",
                 "aria-label": "Close sheet",
+                tabindex: "-1",
                 span { class: "hidden", "Close Sheet" }
                 span { "aria-hidden": "true", X {} }
             }
@@ -193,8 +225,10 @@ pub fn SheetHeader(#[props(into, optional)] class: Option<String>, children: Ele
 
 #[component]
 pub fn SheetTitle(#[props(into, optional)] class: Option<String>, children: Element) -> Element {
+    let ctx = use_context::<SheetContext>();
+    let title_id = format!("{}_title", ctx.target_id);
     let c = tw_merge!("font-bold text-2xl", class.as_deref().unwrap_or(""));
-    rsx! { h2 { "data-name": "SheetTitle", class: "{c}", {children} } }
+    rsx! { h2 { "data-name": "SheetTitle", id: "{title_id}", class: "{c}", {children} } }
 }
 
 #[component]
