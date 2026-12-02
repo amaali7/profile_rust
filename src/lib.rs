@@ -32,6 +32,16 @@ pub fn App() -> Element {
 
 #[component]
 fn SiteRoot() -> Element {
+    // dx generates a bare <html> tag in the static shell, so set the document
+    // language at runtime (client-only) for correct AT pitch/pronunciation.
+    use_effect(move || {
+        if let Some(html) = web_sys::window()
+            .and_then(|window| window.document())
+            .and_then(|document| document.document_element())
+        {
+            let _ = html.set_attribute("lang", "en");
+        }
+    });
     rsx! {
         // Document head metadata
         head {

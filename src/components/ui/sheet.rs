@@ -56,12 +56,17 @@ pub fn Sheet(#[props(into, optional)] class: Option<String>, children: Element) 
 }
 
 #[component]
-pub fn SheetTrigger(#[props(into, optional)] class: Option<String>, children: Element) -> Element {
+pub fn SheetTrigger(
+    #[props(into, optional)] class: Option<String>,
+    #[props(into, optional)] aria_label: Option<String>,
+    children: Element,
+) -> Element {
     let ctx = use_context::<SheetContext>();
     rsx! {
         button {
             "data-name": "SheetTrigger",
             "data-sheet-trigger": "{ctx.target_id}",
+            "aria-label": aria_label.as_deref(),
             class: tw_merge!(
                 "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 cursor-pointer",
                 class.as_deref().unwrap_or("")
@@ -149,7 +154,7 @@ pub fn SheetContent(
                 "data-sheet-close": "{target_id}",
                 "aria-label": "Close sheet",
                 span { class: "hidden", "Close Sheet" }
-                X {}
+                span { "aria-hidden": "true", X {} }
             }
             {children}
         }

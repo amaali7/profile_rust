@@ -16,12 +16,12 @@ pub fn Home() -> Element {
                             src: asset!("/images/pi.jpg"),
                             alt: "Abdallah Mohamed Adam Ali"
                         }
-                        div { class: "wheel",
+                        div { class: "wheel", "aria-hidden": "true",
                             for i in 1..9 {
                                 div { class: "cabin", style: "--i: {i}",
                                     img {
                                         src: cabin_image(i),
-                                        alt: cabin_alt(i),
+                                        alt: "",
                                     }
                                 }
                             }
@@ -52,6 +52,8 @@ pub fn Home() -> Element {
 }
 
 /// The 8 wheel cabins keep their original logo order (Bash, Tokio, Nix, Dioxus, Aya, C, Rust, Python).
+/// Decorative rotating decoration, so the images use empty alt text (the whole
+/// wheel is `aria-hidden` — the tech list is already stated in the hero text).
 fn cabin_image(i: i32) -> Asset {
     match i {
         1 => asset!("/images/Bash.png"),
@@ -62,18 +64,5 @@ fn cabin_image(i: i32) -> Asset {
         6 => asset!("/images/C.png"),
         7 => asset!("/images/rust.png"),
         _ => asset!("/images/Python.png"),
-    }
-}
-
-fn cabin_alt(i: i32) -> &'static str {
-    match i {
-        1 => "Bash",
-        2 => "Tokio",
-        3 => "Nix",
-        4 => "Dioxus",
-        5 => "Aya",
-        6 => "C",
-        7 => "Rust",
-        _ => "Python",
     }
 }

@@ -33,9 +33,9 @@ pub fn NavBar() -> Element {
                     ThemeToggle {}
                     div { class: "md:hidden",
                         Sheet {
-                            SheetTrigger { class: "h-10 w-10 px-0", Menu {} }
+                            SheetTrigger { class: "h-10 w-10 px-0", aria_label: "Open navigation menu", span { "aria-hidden": "true", Menu {} } }
                             SheetContent { direction: SheetDirection::Right,
-                                SheetHeader { SheetTitle { "Navigation" } }
+                                SheetHeader { SheetTitle { "Profile" } }
                                 SheetBody { MobileNavLinks {} }
                             }
                         }
@@ -80,8 +80,8 @@ fn ThemeToggle() -> Element {
             r#type: "button",
             class: "inline-flex h-10 w-10 items-center justify-center rounded-md border border-border transition-colors hover:bg-accent",
             "aria-label": "Toggle light/dark theme",
-            span { id: "theme-icon-moon", class: "hidden", Moon { class: "h-5 w-5" } }
-            span { id: "theme-icon-sun", class: "hidden", Sun { class: "h-5 w-5" } }
+            span { id: "theme-icon-moon", class: "hidden", "aria-hidden": "true", Moon { class: "h-5 w-5" } }
+            span { id: "theme-icon-sun", class: "hidden", "aria-hidden": "true", Sun { class: "h-5 w-5" } }
         }
     }
 }
