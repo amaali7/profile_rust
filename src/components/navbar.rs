@@ -6,11 +6,11 @@ use dioxus::prelude::*;
 use icons::{Menu, Moon, Sun};
 
 const ITEMS: &[(&str, &str)] = &[
-    ("p.home()", "#Home"),
-    ("p.experience()", "#Experience"),
-    ("p.skills()", "#Skills"),
-    ("p.education()", "#Education"),
-    ("p.info()", "#Info"),
+    ("Home", "#Home"),
+    ("Experience", "#Experience"),
+    ("Skills", "#Skills"),
+    ("Education)", "#Education"),
+    ("Info)", "#Info"),
 ];
 
 /// Sticky top navbar: logo + anchor links on desktop, Sheet drawer on mobile.
@@ -35,7 +35,7 @@ pub fn NavBar() -> Element {
                         Sheet {
                             SheetTrigger { class: "h-10 w-10 px-0", aria_label: "Open navigation menu", span { "aria-hidden": "true", Menu {} } }
                             SheetContent { direction: SheetDirection::Right,
-                                SheetHeader { SheetTitle { "Profile" } }
+                                SheetHeader { SheetTitle { "Amaali7" } }
                                 SheetBody { MobileNavLinks {} }
                             }
                         }
@@ -112,16 +112,7 @@ fn NavBarLogo() -> Element {
             class: "font-mono text-lg font-bold text-primary transition-transform hover:scale-105",
             target: "_blank",
             href: "https://www.amaali7.tech",
-            span { class: "text-[#968a83]", "let " }
-            "p"
-            span { class: "text-[#968a83]", " = " }
-            "Profile"
-            span { class: "text-[#f0ed53]", "::" }
-            span { class: "text-[#7d53f0]", "<" }
-            "Me"
-            span { class: "text-[#7d53f0]", ">" }
-            "()"
-            span { class: "text-[#968a83]", ";" }
+            "Amaali7"
         }
     }
 }
