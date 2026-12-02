@@ -96,7 +96,7 @@ pub fn Experience() -> Element {
 fn SectionTitle(title: String) -> Element {
     rsx! {
         h1 {
-            class: "mx-auto mt-10 mb-12 w-fit rounded-lg border-2 border-primary px-4 py-2 text-2xl font-light tracking-wide text-primary transition-all hover:scale-110 hover:bg-primary hover:text-primary-foreground first-of-type:mt-0",
+            class: "mx-auto mt-10 mb-12 w-fit rounded-lg border-2 border-primary px-4 py-2 text-2xl font-light tracking-wide text-primary transition-colors hover:bg-primary hover:text-primary-foreground first-of-type:mt-0",
             "{title}"
         }
     }
@@ -121,7 +121,7 @@ fn ExperienceCard(
     #[props(default = false)] logo_tall: bool,
 ) -> Element {
     rsx! {
-        Card { class: "w-full max-w-md transition-transform hover:scale-[1.02] md:w-[30rem]",
+        Card { class: "w-full max-w-md md:w-[30rem]",
             CardHeader { class: "flex-row items-center gap-3",
                 img { src: logo, alt: "{logo_alt}", class: if logo_tall { "h-14 rounded-lg" } else { "h-12 w-12 rounded-lg object-contain" } }
                 CardTitle { class: "font-normal",

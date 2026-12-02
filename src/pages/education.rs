@@ -26,7 +26,7 @@ pub fn Education() -> Element {
     });
     rsx! {
         section { id: "Education",
-            class: "flex min-h-screen w-full flex-wrap items-center justify-center gap-10 px-4 py-20",
+            class: "flex min-h-dvh w-full flex-wrap items-center justify-center gap-10 px-4 py-20",
             div { class: "image-section w-full max-w-lg transition-all",
                 img {
                     src: images[image()],
@@ -35,7 +35,7 @@ pub fn Education() -> Element {
                 }
             }
             div { class: "text-section w-full max-w-xl",
-                div { class: "rounded-xl border border-border bg-card font-mono text-base leading-relaxed transition-transform hover:scale-[1.02]",
+                div { class: "rounded-xl border border-border bg-card font-mono text-base leading-relaxed",
                     div { class: "border-b border-border px-4 py-2 text-primary",
                         "src/lib.rs"
                     }

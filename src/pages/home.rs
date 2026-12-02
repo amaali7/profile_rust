@@ -7,7 +7,7 @@ use dioxus::prelude::*;
 pub fn Home() -> Element {
     rsx! {
         section { id: "Home",
-            class: "flex min-h-screen w-full flex-wrap items-center justify-center gap-10 px-4 py-20",
+            class: "flex min-h-dvh w-full flex-wrap items-center justify-center gap-10 px-4 py-20",
             div { class: "images-container",
                 div { class: "images",
                     div { class: "ferris-wheel",

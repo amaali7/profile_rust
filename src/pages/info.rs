@@ -63,7 +63,7 @@ pub fn Info() -> Element {
 fn SectionTitle(title: String) -> Element {
     rsx! {
         h1 {
-            class: "mx-auto mt-10 mb-12 w-fit rounded-lg border-2 border-primary px-4 py-2 text-2xl font-light tracking-wide text-primary transition-all hover:scale-110 hover:bg-primary hover:text-primary-foreground first-of-type:mt-0",
+            class: "mx-auto mt-10 mb-12 w-fit rounded-lg border-2 border-primary px-4 py-2 text-2xl font-light tracking-wide text-primary transition-colors hover:bg-primary hover:text-primary-foreground first-of-type:mt-0",
             "{title}"
         }
     }
@@ -79,7 +79,7 @@ fn ReferenceCard(
     email: &'static str,
 ) -> Element {
     rsx! {
-        Card { class: "transition-transform hover:scale-[1.02]",
+        Card {
             CardHeader { CardTitle { class: "font-normal", "{name}" } }
             CardContent { class: "flex flex-col gap-1 text-base",
                 p { class: "text-foreground/90",
