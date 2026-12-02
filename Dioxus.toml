@@ -15,7 +15,7 @@ watch = [
 # HTML title tag content
 title = "Abdallah Ali | Geospatial Software Engineer"
 out_dir = "docs"
-#base_path = "profile_rust"
+base_path = "profile_rust"
 # include `assets` in web platform
 [web.resource]
 
