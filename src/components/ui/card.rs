@@ -45,7 +45,7 @@ pub fn CardHeader(#[props(into, optional)] class: Option<String>, children: Elem
 
 #[component]
 pub fn CardTitle(#[props(into, optional)] class: Option<String>, children: Element) -> Element {
-    let merged_class = tw_merge!("leading-none font-semibold", class.as_deref().unwrap_or(""));
+    let merged_class = tw_merge!("leading-[1.4] font-semibold", class.as_deref().unwrap_or(""));
 
     rsx! { h2 { "data-name": "CardTitle", class: "{merged_class}", {children} } }
 }
@@ -59,7 +59,7 @@ pub fn CardContent(#[props(into, optional)] class: Option<String>, children: Ele
 
 #[component]
 pub fn CardDescription(#[props(into, optional)] class: Option<String>, children: Element) -> Element {
-    let merged_class = tw_merge!("text-muted-foreground text-sm", class.as_deref().unwrap_or(""));
+    let merged_class = tw_merge!("text-muted-foreground text-base", class.as_deref().unwrap_or(""));
 
     rsx! { p { "data-name": "CardDescription", class: "{merged_class}", {children} } }
 }

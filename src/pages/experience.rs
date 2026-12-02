@@ -124,7 +124,7 @@ fn ExperienceCard(
         Card { class: "w-full max-w-md transition-transform hover:scale-[1.02] md:w-[30rem]",
             CardHeader { class: "flex-row items-center gap-3",
                 img { src: logo, alt: "{logo_alt}", class: if logo_tall { "h-14 rounded-lg" } else { "h-12 w-12 rounded-lg object-contain" } }
-                CardTitle { class: "font-light",
+                CardTitle { class: "font-normal",
                     if let Some(link) = org_link {
                         a { href: "{link}", target: "_blank", rel: "noopener noreferrer", class: "transition-colors hover:text-primary", "{org}" }
                     } else {
@@ -135,7 +135,7 @@ fn ExperienceCard(
             CardContent {
                 CardDescription { class: "mb-1 font-mono text-xs", "{period}" }
                 p { class: "font-medium text-primary", "{role}" }
-                p { class: "mt-2 text-sm leading-relaxed text-foreground/90", "{body}" }
+                p { class: "mt-2 text-base leading-relaxed text-pretty text-foreground/90", "{body}" }
             }
         }
     }

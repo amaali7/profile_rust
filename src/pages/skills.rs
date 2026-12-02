@@ -22,7 +22,7 @@ pub fn Skills() -> Element {
 fn SkillColumn(title: &'static str, skills: &'static [&'static str]) -> Element {
     rsx! {
         Card { class: "transition-transform hover:scale-[1.02]",
-            CardHeader { CardTitle { class: "text-center font-light text-primary", "{title}" } }
+            CardHeader { CardTitle { class: "text-center font-normal text-primary", "{title}" } }
             CardContent { class: "flex flex-wrap justify-center gap-2",
                 for skill in skills {
                     Badge { variant: BadgeVariant::Secondary, "{skill}" }

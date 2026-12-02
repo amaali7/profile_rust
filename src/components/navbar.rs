@@ -24,7 +24,7 @@ pub fn NavBar() -> Element {
                     for (text, link) in ITEMS {
                         a {
                             href: "{link}",
-                            class: "rounded-md px-4 py-2 text-sm font-medium text-foreground/70 transition-colors hover:bg-accent hover:text-foreground",
+                            class: "rounded-md px-4 py-2 text-base font-bold text-foreground/70 transition-colors hover:bg-accent hover:text-foreground",
                             "{text}"
                         }
                     }
@@ -96,7 +96,7 @@ fn MobileNavLinks() -> Element {
                 a {
                     href: "{link}",
                     "data-sheet-close": "{ctx.target_id}",
-                    class: "rounded-md px-3 py-3 text-base font-medium text-foreground/70 transition-colors hover:bg-accent hover:text-foreground",
+                    class: "rounded-md px-3 py-3 text-lg font-bold text-foreground/70 transition-colors hover:bg-accent hover:text-foreground",
                     "{text}"
                 }
             }

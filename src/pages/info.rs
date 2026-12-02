@@ -29,8 +29,8 @@ pub fn Info() -> Element {
             div { class: "mx-auto mt-16 max-w-6xl",
                 SectionTitle { title: "Contact" }
                 Card { class: "mx-auto max-w-xl",
-                    CardHeader { CardTitle { class: "font-light text-primary", "Abdallah Mohamed Adam Ali" } }
-                    CardContent { class: "flex flex-col gap-1 text-sm",
+                    CardHeader { CardTitle { class: "font-normal text-primary", "Abdallah Mohamed Adam Ali" } }
+                    CardContent { class: "flex flex-col gap-1 text-base",
                         p { class: "text-foreground/90",
                             span { class: "font-medium text-primary", "Title: " }
                             "Geospatial Software Engineer | Rust Backend Engineer"
@@ -80,8 +80,8 @@ fn ReferenceCard(
 ) -> Element {
     rsx! {
         Card { class: "transition-transform hover:scale-[1.02]",
-            CardHeader { CardTitle { class: "font-light", "{name}" } }
-            CardContent { class: "flex flex-col gap-1 text-sm",
+            CardHeader { CardTitle { class: "font-normal", "{name}" } }
+            CardContent { class: "flex flex-col gap-1 text-base",
                 p { class: "text-foreground/90",
                     span { class: "font-medium text-primary", "Position: " }
                     "{position}"

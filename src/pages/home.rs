@@ -36,7 +36,7 @@ pub fn Home() -> Element {
                         CardDescription { "Geospatial Software Engineer · Rust Backend" }
                     }
                     CardContent {
-                        p { class: "text-sm leading-relaxed text-foreground/90",
+                        p { class: "max-w-[65ch] text-base leading-relaxed text-pretty text-foreground/90",
                             "Geospatial Software Engineer and Rust Backend Developer with experience building GIS applications, geospatial SaaS platforms, and enterprise backend systems. Contributed to the migration of a production geospatial platform from JavaScript/Express to a Rust-first architecture using Axum, PostgreSQL, SQLx, Clean Architecture, and Nix/NixOS deployment workflows. Skilled in Rust (Tokio, Axum, Dioxus), Python automation, ArcGIS API for JavaScript, React, SQL Server, REST API development, raster data processing, image services, and AI-assisted imagery analysis. Experienced in multi-tenant platforms, geospatial data workflows, RBAC/ABAC authorization, and reproducible infrastructure, with additional background in embedded systems and IoT."
                         }
                     }
